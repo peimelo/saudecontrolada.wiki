@@ -1,7 +1,13 @@
-
-    <div class="col-xs-4">
+ <div class="col-xs-4">
       <%= f.input :exame_pai, input_html: { data: { autocomplete_source: exames_path } } %>
     </div>
+
+$(function() {
+  $('#exame_exame_pai').autocomplete({
+    minLength: 2,
+    source: $('#exame_exame_pai').data('autocomplete-source')
+  });
+});
 
 
 `assets/resulta.p`
