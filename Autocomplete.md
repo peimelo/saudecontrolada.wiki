@@ -13,6 +13,15 @@ Em `assets/javascripts/autocomplete_custom.js`:
       });
     });
 
+No controller:
+
+    def index
+      if params[:term] # autocomplete
+        @exames = Exame.where('nome LIKE ?', "%#{ params[:term] }%").order(:nome)
+      else
+        ...
+      end
+    end
 
 
 
