@@ -3,6 +3,7 @@
     </div>
 
 Em `assets/javascripts/autocomplete_custom.js`:
+
     $(function() {
       $('#exame_exame_pai').autocomplete({
         minLength: 2,
