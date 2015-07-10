@@ -24,11 +24,17 @@ No controller `app/controllers/exames_controller.rb`:
   
       respond_to do |format|
         format.json do
-          render json: @exames.map(&:nome)
+          render json: @exames.map(&:obter_hierarquia)
         end
         ...
       end
     end
 
+No model `app/model/exame.rb`:
 
+    scope :listar_com_hierarquia, ->(search = nil) {
+      search(search)
+        .includes(:pai, :unidade)
+        .sort{ |a,b| a.obter_hierarquia <=> b.obter_hierarquia }
+    }
 
