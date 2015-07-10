@@ -1,10 +1,10 @@
-Na view `app/views/exames/_form.html.erb`:
+`app/views/exames/_form.html.erb`:
     
     <div class="col-xs-4">
       <%= f.input :exame_pai, input_html: { data: { autocomplete_source: exames_path } } %>
     </div>
 
-No javasript `assets/javascripts/autocomplete_custom.js`:
+`assets/javascripts/autocomplete_custom.js`:
 
     $(function() {
       $('#exame_exame_pai').autocomplete({
@@ -13,7 +13,7 @@ No javasript `assets/javascripts/autocomplete_custom.js`:
       });
     });
 
-No controller `app/controllers/exames_controller.rb`:
+`app/controllers/exames_controller.rb`:
 
     def index
       if params[:term] # autocomplete
@@ -30,7 +30,7 @@ No controller `app/controllers/exames_controller.rb`:
       end
     end
 
-No model `app/model/exame.rb`:
+`app/model/exame.rb`:
 
     scope :listar_com_hierarquia, ->(search = nil) {
       search(search)
