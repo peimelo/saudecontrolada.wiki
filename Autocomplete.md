@@ -17,8 +17,15 @@ No controller `app/controllers/exames_controller.rb`:
 
     def index
       if params[:term] # autocomplete
-        @exames = Exame.where('nome LIKE ?', "%#{ params[:term] }%").order(:nome)
+        @exames = Exame.listar_com_hierarquia(params[:term])
       else
+        ...
+      end
+  
+      respond_to do |format|
+        format.json do
+          render json: @exames.map(&:nome)
+        end
         ...
       end
     end
