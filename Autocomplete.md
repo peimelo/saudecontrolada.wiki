@@ -33,7 +33,8 @@
 `app/model/exame.rb`:
 
     scope :listar_com_hierarquia, ->(search = nil) {
-      search(search)
+      select(:id, :nome, :parent_id, :unidade_id)
+        .search(search)
         .includes(:pai, :unidade)
         .sort{ |a,b| a.obter_hierarquia <=> b.obter_hierarquia }
     }
