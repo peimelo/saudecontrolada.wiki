@@ -2,6 +2,7 @@
       <%= f.input :exame_pai, input_html: { data: { autocomplete_source: exames_path } } %>
     </div>
 
+
     $(function() {
       $('#exame_exame_pai').autocomplete({
         minLength: 2,
