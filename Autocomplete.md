@@ -1,1 +1,1 @@
-    <div class="col-xs-4">
+   <div class="col-xs-4">
