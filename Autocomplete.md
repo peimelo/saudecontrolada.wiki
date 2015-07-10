@@ -1,10 +1,10 @@
-Na view:
+Na view `app/views/exames/_form.html.erb`:
     
     <div class="col-xs-4">
       <%= f.input :exame_pai, input_html: { data: { autocomplete_source: exames_path } } %>
     </div>
 
-Em `assets/javascripts/autocomplete_custom.js`:
+No javasript `assets/javascripts/autocomplete_custom.js`:
 
     $(function() {
       $('#exame_exame_pai').autocomplete({
@@ -13,7 +13,7 @@ Em `assets/javascripts/autocomplete_custom.js`:
       });
     });
 
-No controller:
+No controller `app/controllers/exames_controller.rb`:
 
     def index
       if params[:term] # autocomplete
